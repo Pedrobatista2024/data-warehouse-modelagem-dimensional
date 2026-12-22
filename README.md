@@ -1,47 +1,32 @@
-# 🚀 PROJETO DATA STREAM: Implantação do Data Lake e Data Warehouse (Aurora Tech Solutions)
+# Data warehouse com modelagem dimensional
 
-Este repositório documenta a implementação de um **Núcleo Zero de Dados** para a **Aurora Tech Solutions**, simulando o desafio real de unificar **dados em silos** e estabelecer uma cultura *data-driven* do zero. O projeto foca na construção de um *pipeline* robusto que permite o cálculo das métricas financeiras críticas: **CAC (Custo de Aquisição do Cliente)** e **LTV (Valor do Tempo de Vida do Cliente)**.
+Projeto de estudo de modelagem dimensional a partir de um cenário simulado (empresa fictícia "Aurora Tech Solutions"), unificando fontes de vendas, marketing e suporte em uma estrutura de data warehouse.
 
-O trabalho abrangeu todo o ciclo de vida do dado, desde a ingestão de fontes complexas até a otimização de consultas no Data Warehouse.
+## Objetivo
 
----
+Praticar a organização de dados em camadas e a modelagem dimensional, com tabelas fato e dimensão, para permitir consultas analíticas em SQL sobre os dados simulados.
 
-## 🎯 Objetivo e Contexto
+## Modelagem
 
-O objetivo principal foi unificar as três fontes críticas da Aurora (Vendas, Marketing e Suporte) para criar uma **Fonte Única da Verdade** analítica.
+- **Camadas:** organização dos dados em raw/staging antes da modelagem final.
+- **Dimensões:** tabelas como `dim_clientes`, `dim_produtos` e `dim_tempo`, com os atributos usados para filtrar e agrupar as análises.
+- **Fatos:** tabelas como `fato_vendas` e `fato_marketing`, com as medidas dos eventos simulados.
+- **Consultas:** scripts SQL de análise sobre o modelo dimensional.
 
-### 📊 Fontes de Dados Ingeridas
+## Tecnologias
 
-| Fonte | Complexidade | Pilares Cobertos |
-| :--- | :--- | :--- |
-| **Vendas (CRM)** | CSV/Parquet, Tratamento de Nulos. | Qualidade, Ingestão. |
-| **Marketing (Ads)** | API com **Paginação Dinâmica**. | Ingestão, Lógica ETL/ELT. |
-| **Suporte (Logs)** | **JSON Aninhado** (Requer *Flattening*). | Programação Python (Pandas). |
+- SQL
+- SQLite (banco local `aurora_dw.db`)
+- Arquivos CSV como fontes de dados simuladas
 
----
+## Estrutura do repositório
 
-## 🛠️ Pilares Avançados da Engenharia de Dados Implementados
+- Arquivos CSV com os dados simulados das fontes.
+- Scripts SQL de criação e consulta do modelo.
+- `aurora_dw.db`: banco SQLite gerado localmente a partir dos dados do projeto.
 
-O projeto solidifica a experiência em todas as áreas necessárias para uma arquitetura moderna de dados:
+## Limitações
 
-1.  **Modelagem Dimensional:** Criação de um esquema Dimensão-Fato: `dim_vendedor`, `dim_agente_suporte` e `ft_negocio` (Fato Unificado).
-2.  **Qualidade de Dados:** Implementação de regras específicas de negócio (Ex: Substituição de `NaN` por `0.00` em Finanças e uso de **Valores Sentinela** para datas ausentes).
-3.  **SQL Avançado e Otimização:**
-    * Criação de **Índices** em colunas de tempo e métricas (`data_conversao`, `valor_contrato`) para acelerar as consultas de LTV.
-    * Criação de **Views** (`vw_ltv_base`) para simplificar o acesso analítico (Usabilidade).
-    * Verificação de **Integridade Referencial** (Chaves Órfãs).
-4.  **Data Lake & Staging:** Implementação de um fluxo ELT (Extrair, Carregar, Transformar) com separação clara das camadas **Raw** e **Staging** (limpeza e unificação de esquema).
-
----
-
-## 📝 Entrega Final: O Data Warehouse Analítico
-
-A entrega final para a gestão da Aurora Tech Solutions é o Data Warehouse **`aurora_dw.db`**, que contém:
-
-| Tabela/View | Tipo | Função Analítica |
-| :--- | :--- | :--- |
-| **`ft_negocio`** | Tabela de Fato | Contém todas as métricas (Valor, Tempo de Resposta) e Chaves Estrangeiras (FKs). |
-| **`dim_vendedor` / `dim_agente_suporte`** | Dimensões | Tabelas de Descrição, garantindo a normalização e a facilidade de segmentação. |
-| **`vw_ltv_base`** | **VIEW Analítica** | Fonte única de verdade, unindo Fato e Dimensões. Permite consultas simples (`SELECT *`) para o cálculo de CAC/LTV. |
-
----
+- Os dados são simulados, criados para fins de estudo; não representam uma empresa real nem um ambiente de produção.
+- Arquivos de dados e o banco SQLite estão versionados no repositório, o que é aceitável neste projeto de estudo, mas não é uma prática recomendada para dados reais.
+- Não há um pipeline automatizado de carga documentado; o foco do projeto é a modelagem e as consultas SQL.
